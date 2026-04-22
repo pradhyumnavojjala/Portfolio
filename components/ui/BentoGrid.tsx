@@ -5,7 +5,7 @@ import { IoCopyOutline } from "react-icons/io5";
 import Lottie from "react-lottie";
 
 import { cn } from "@/lib/utils";
-
+import Image from 'next/image'; // 1. Add this at the top
 
 import { BackgroundGradientAnimation } from "./GradientBg";
 import GridGlobe from "./GridGlobe";
@@ -90,13 +90,15 @@ export const BentoGridItem = ({
       {/* add img divs */}
       <div className={`${id === 6 && "flex justify-center"} h-full`}>
         <div className="w-full h-full absolute">
-          {img && (
-            <img
-              src={img}
-              alt={img}
-              className={cn(imgClassName, "object-cover object-center ")}
-            />
-          )}
+        {img && (
+  <Image
+    src={img}
+    alt="grid image"
+    width={500} // Needs a width
+    height={500} // Needs a height
+    className={cn(imgClassName, "object-cover object-center ")}
+  />
+)}
         </div>
         <div
           className={`absolute right-0 -bottom-5 ${id === 5 && "w-full opacity-80"
